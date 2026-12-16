@@ -3,6 +3,7 @@ var text = ""
 var expression = Expression.new()
 var regex = RegEx.new()
 var valid_eq = false
+var launch = false
 
 #Colors
 var default_color = Color("f1ffd8")
@@ -22,7 +23,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if launch:
+		$Path2D/PathFollow2D.progress_ratio += 0.25*delta
+		if $Path2D/PathFollow2D.progress_ratio >= 1.0:
+			launch = false
+			$Path2D/PathFollow2D.progress_ratio = 0.0
 
 func _on_caixa_texto_text_changed() -> void:
 	regex.compile("[a-z]|[A-Z]")
@@ -54,7 +59,7 @@ func _on_caixa_texto_text_changed() -> void:
 		$Label.visible = false
 		$Caixa_texto.add_theme_color_override("background_color", default_color)
 		$Caixa_texto.add_theme_color_override("font_color", default_textcolor)
-		$curva.points = plot_points(text)
+		$curva.points = plot_points(text, 0.1)
 		print(text)
 	else:
 		valid_eq = false
@@ -63,31 +68,42 @@ func _on_caixa_texto_text_changed() -> void:
 		$Caixa_texto.add_theme_color_override("font_color", wrong_textcolor)
 		return
 		
-func plot_points(text: String)->PackedVector2Array:
+func plot_points(text: String, interval: float)->PackedVector2Array:
 	var coord : PackedVector2Array = []
 	var x = 0
 	var xn = 0
 	var y = y_w
 	expression.parse(text, ["x"])
 	
-	while (x <= X):
+	while (x <= X and 0<= y and y <= y_w):
 		y = (Y-expression.execute([x]))/Y
 		y = int(y*y_w)
 		xn = int((x/X)*x_w)
 		var coord1 = Vector2(xn, y)
-		x += 0.1
+		x += interval
 		y = (Y-expression.execute([x]))/Y
 		y = int(y*y_w)
 		xn = int((x/X)*x_w)
 		var coord2 = Vector2(xn, y)
 		coord.append_array([coord1, coord2])
-		x += 0.1
-	
-	print(xn)	
+		x += interval
 	return coord
-	
-	
 
+func _on_test_pressed() -> void:
+	if valid_eq:
+		launch = true
+		$Label.text = "Lauching..."
+		$Label.visible = true
+		var curve = Curve2D.new()
+		var points = plot_points(text, 0.5)
+		for c in points:
+			curve.add_point(c)
+		$Path2D.curve = curve
+		#$Path2D/PathFollow2D/CharacterBody2D.global_position = Vector2(points[0])
+		launch = true 
+	else:
+		$Label.text = "Invalid equation."
+		$Label.visible = true
+		
+		
 	
-		
-		

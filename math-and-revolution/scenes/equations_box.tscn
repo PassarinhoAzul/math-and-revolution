@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://5ndug8s1gtjf" path="res://scripts/equations_box.gd" id="1_242wj"]
 [ext_resource type="Texture2D" uid="uid://b5rtkdl5vd6j5" path="res://bitmap.png" id="2_3vohl"]
+[ext_resource type="Texture2D" uid="uid://c75jrp57x4wfs" path="res://icon.svg" id="3_mpxd0"]
+
+[sub_resource type="Curve2D" id="Curve2D_oq0ax"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lffae"]
 
 [node name="Equations box" type="Node2D" unique_id=809430952]
 script = ExtResource("1_242wj")
@@ -10,6 +15,24 @@ script = ExtResource("1_242wj")
 points = PackedVector2Array(706, 730)
 texture = ExtResource("2_3vohl")
 texture_mode = 1
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1565698426]
+curve = SubResource("Curve2D_oq0ax")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1749671780]
+loop = false
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Path2D/PathFollow2D" unique_id=484091966]
+position = Vector2(-0.47086287, -0.8821888)
+
+[node name="Sprite2D" type="Sprite2D" parent="Path2D/PathFollow2D/CharacterBody2D" unique_id=1256711690]
+position = Vector2(-1.5291348, -0.11781311)
+scale = Vector2(0.4673747, 0.4788562)
+texture = ExtResource("3_mpxd0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Path2D/PathFollow2D/CharacterBody2D" unique_id=1018436540]
+position = Vector2(-1.353076, -0.41139793)
+shape = SubResource("CircleShape2D_lffae")
 
 [node name="Caixa_texto" type="TextEdit" parent="." unique_id=1690910835]
 offset_left = 36.0
@@ -23,20 +46,20 @@ theme_override_font_sizes/font_size = 23
 placeholder_text = "Write an equation..."
 
 [node name="Label" type="Label" parent="." unique_id=2117864316]
-visible = false
-offset_left = 35.0
-offset_top = 528.0
-offset_right = 395.0
-offset_bottom = 559.0
+offset_left = 37.0
+offset_top = 955.0
+offset_right = 397.0
+offset_bottom = 986.0
 theme_override_font_sizes/font_size = 22
-text = "Only accepts variables named \"x\""
+text = "Invalid equation."
 
 [node name="Test" type="Button" parent="." unique_id=1354782745]
 offset_left = 474.0
 offset_top = 998.0
 offset_right = 579.0
 offset_bottom = 1042.0
-text = "Test"
+text = "Launch
+"
 
 [connection signal="text_changed" from="Caixa_texto" to="." method="_on_caixa_texto_text_changed"]
 [connection signal="pressed" from="Test" to="." method="_on_test_pressed"]
