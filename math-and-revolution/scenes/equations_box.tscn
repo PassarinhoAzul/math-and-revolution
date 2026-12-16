@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bokpns45gjylb"]
+
+[ext_resource type="Script" uid="uid://5ndug8s1gtjf" path="res://scripts/equations_box.gd" id="1_242wj"]
+[ext_resource type="Texture2D" uid="uid://b5rtkdl5vd6j5" path="res://bitmap.png" id="2_3vohl"]
+
+[node name="Equations box" type="Node2D" unique_id=809430952]
+script = ExtResource("1_242wj")
+
+[node name="curva" type="Line2D" parent="." unique_id=1383586827]
+points = PackedVector2Array(706, 730)
+texture = ExtResource("2_3vohl")
+texture_mode = 1
+
+[node name="Caixa_texto" type="TextEdit" parent="." unique_id=1690910835]
+offset_left = 36.0
+offset_top = 997.0
+offset_right = 451.0
+offset_bottom = 1043.0
+theme_override_colors/font_color = Color(0.05882353, 0.14901961, 0.07058824, 1)
+theme_override_colors/font_placeholder_color = Color(0.09019608, 0.23137255, 0.10980392, 0.6)
+theme_override_colors/background_color = Color(0.94509804, 1, 0.84705883, 1)
+theme_override_font_sizes/font_size = 23
+placeholder_text = "Write an equation..."
+
+[node name="Label" type="Label" parent="." unique_id=2117864316]
+visible = false
+offset_left = 35.0
+offset_top = 528.0
+offset_right = 395.0
+offset_bottom = 559.0
+theme_override_font_sizes/font_size = 22
+text = "Only accepts variables named \"x\""
+
+[node name="Test" type="Button" parent="." unique_id=1354782745]
+offset_left = 474.0
+offset_top = 998.0
+offset_right = 579.0
+offset_bottom = 1042.0
+text = "Test"
+
+[connection signal="text_changed" from="Caixa_texto" to="." method="_on_caixa_texto_text_changed"]
+[connection signal="pressed" from="Test" to="." method="_on_test_pressed"]

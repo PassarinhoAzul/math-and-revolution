@@ -1,0 +1,30 @@
+Math & Revolution
+
+All yout life, Math has always been your passion. You see the world in a different way, you see the numbers whereever you go. You just wanted to spend all your time crammed in the room with books and learning about this incredible language. But life has other plans for you...
+
+The new goverment has prihibited the people to study. They say people can you just can the global AI and it will always respond correctly. You, of all people, know that isn´t true, and you know there are people out there who will agree with you. 
+
+To spread your idelas, use mathematical curves to deliver messages to other revolutionaries. Caution, there will be obstacles in your way. 
+
+Math and revolution will by side by side!
+
+------------------------------------------------------------------------------------------------------
+Game play design:
+- You can adjust if you want your funtions to recieve in radians ou degrees.
+- A guide of how to write the functions:
+	- + - * / means: plus, minus, multiplication and division.
+	- ^ means power
+	- sqrt means square root
+	- e is the euler number
+	- sin, cos and tan mean sine, cossine and tangent.
+	- log means logaritic operation
+- The game operates with a grid, to guide the user. The spot you need to hit has a tolerance. You cannot get out of the screen, or else you will lose your message.
+- If your function is not processed corectly, you will recieve an error message.
+- To progress to the next level you have to complete the current. You can see the levels you already have int the menu.
+
+- In the start, it is easy to use basic functionsto spread your message.
+- Then there will start to have obstacles force to use the right curve.
+- Then there will lear to determine intervals for your curves by splashing then between | .
+- Then there will be new obstacles, like wind in oposite direction, gravity balls, etc.
+- The game will end after 10 levels, with a custom animation in the end.
+
