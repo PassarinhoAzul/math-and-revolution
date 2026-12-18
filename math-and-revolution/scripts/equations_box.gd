@@ -23,11 +23,26 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if launch:
+	if Input.is_action_pressed("launch"):
+		if valid_eq:
+			launch = true
+			$Label.text = "Lauching..."
+			$Label.visible = true
+			var curve = Curve2D.new()
+			var points = plot_points(text, 0.5)
+			for c in points:
+				curve.add_point(c)
+			$Path2D.curve = curve
+			launch = true 
+		else:
+			$Label.text = "Invalid equation."
+			$Label.visible = true
+	if launch and Globals.game == 0:
 		$Path2D/PathFollow2D.progress_ratio += 0.25*delta
 		if $Path2D/PathFollow2D.progress_ratio >= 1.0:
 			launch = false
 			$Path2D/PathFollow2D.progress_ratio = 0.0
+		
 
 func _on_caixa_texto_text_changed() -> void:
 	regex.compile("[a-z]|[A-Z]")
@@ -99,7 +114,6 @@ func _on_test_pressed() -> void:
 		for c in points:
 			curve.add_point(c)
 		$Path2D.curve = curve
-		#$Path2D/PathFollow2D/CharacterBody2D.global_position = Vector2(points[0])
 		launch = true 
 	else:
 		$Label.text = "Invalid equation."

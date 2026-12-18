@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bokpns45gjylb"]
 
 [ext_resource type="Script" uid="uid://5ndug8s1gtjf" path="res://scripts/equations_box.gd" id="1_242wj"]
-[ext_resource type="Texture2D" uid="uid://b5rtkdl5vd6j5" path="res://bitmap.png" id="2_3vohl"]
-[ext_resource type="Texture2D" uid="uid://c75jrp57x4wfs" path="res://icon.svg" id="3_mpxd0"]
+[ext_resource type="Texture2D" uid="uid://b5rtkdl5vd6j5" path="res://sprites/bitmap.png" id="2_3vohl"]
+[ext_resource type="Texture2D" uid="uid://c75jrp57x4wfs" path="res://sprites/icon.svg" id="3_mpxd0"]
 
 [sub_resource type="Curve2D" id="Curve2D_oq0ax"]
 
@@ -51,15 +51,13 @@ offset_top = 955.0
 offset_right = 397.0
 offset_bottom = 986.0
 theme_override_font_sizes/font_size = 22
-text = "Invalid equation."
 
 [node name="Test" type="Button" parent="." unique_id=1354782745]
 offset_left = 474.0
 offset_top = 998.0
 offset_right = 579.0
 offset_bottom = 1042.0
-text = "Launch
-"
+text = "Launch"
 
 [connection signal="text_changed" from="Caixa_texto" to="." method="_on_caixa_texto_text_changed"]
 [connection signal="pressed" from="Test" to="." method="_on_test_pressed"]

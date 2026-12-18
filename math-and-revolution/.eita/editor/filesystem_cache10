@@ -1,0 +1,8 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1797434310
+bitmap.png::CompressedTexture2D::4528352071408879412::1797391620::1797391659::1::::<><><>0<>0<>dbe2a25cb0637e60113a657ab0e9adc0<>res://.godot/imported/bitmap.png-437544e2c01ddeeb1382f643e36328fc.ctex::
+icon.svg::CompressedTexture2D::7081393343536532460::1797376403::1797376586::1::::<><><>0<>0<>c01b6b2a83ce2b16dbc2d1c633949e60<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://scenes/::1797433491
+equations_box.tscn::PackedScene::3390643233969506047::1797433491::0::1::::<><><>0<>0<><>::uid://5ndug8s1gtjf::::res://scripts/equations_box.gd<>uid://b5rtkdl5vd6j5::::res://bitmap.png<>uid://c75jrp57x4wfs::::res://icon.svg
+::res://scripts/::1797433489
+equations_box.gd::GDScript::2132720453771632979::1797433489::0::1::::<>Node2D<><>0<>0<><>::

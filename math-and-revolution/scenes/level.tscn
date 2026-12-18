@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bujnlqkulwcyo"]
+
+[ext_resource type="PackedScene" uid="uid://bokpns45gjylb" path="res://scenes/equations_box.tscn" id="1_w7c3h"]
+[ext_resource type="Script" uid="uid://c4v0rvr7s7fh1" path="res://scripts/level.gd" id="1_w8frs"]
+[ext_resource type="Texture2D" uid="uid://c75jrp57x4wfs" path="res://sprites/icon.svg" id="2_w8frs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_scaoe"]
+size = Vector2(1838.3125, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5dxn"]
+size = Vector2(16.5, 1107)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lffae"]
+size = Vector2(37.43396, 128)
+
+[node name="Level" type="Node2D" unique_id=1103275989]
+script = ExtResource("1_w8frs")
+
+[node name="Lose" type="Area2D" parent="." unique_id=1570978796]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Lose" unique_id=238814254]
+position = Vector2(986.6875, 1086)
+shape = SubResource("RectangleShape2D_scaoe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lose" unique_id=825697861]
+position = Vector2(989.15625, -13)
+shape = SubResource("RectangleShape2D_scaoe")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Lose" unique_id=325852241]
+position = Vector2(1927.75, 549.5)
+shape = SubResource("RectangleShape2D_e5dxn")
+
+[node name="Win" type="Area2D" parent="." unique_id=1786588122]
+position = Vector2(1913, 526)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Win" unique_id=1354746306]
+position = Vector2(-8, 2)
+scale = Vector2(0.82812667, 0.7812499)
+shape = SubResource("RectangleShape2D_lffae")
+
+[node name="Sprite2D" type="Sprite2D" parent="Win" unique_id=1896813608]
+modulate = Color(1, 0.4105596, 0.36415154, 1)
+position = Vector2(-30, 3)
+scale = Vector2(0.82812667, 0.7812499)
+texture = ExtResource("2_w8frs")
+
+[node name="Label" type="Label" parent="." unique_id=997280645]
+offset_left = 842.0
+offset_top = 489.0
+offset_right = 1007.0
+offset_bottom = 544.0
+theme_override_font_sizes/font_size = 40
+
+[node name="Equations box" parent="." unique_id=809430952 instance=ExtResource("1_w7c3h")]
+
+[connection signal="body_entered" from="Lose" to="." method="_on_lose_body_entered"]
+[connection signal="body_entered" from="Win" to="." method="_on_area_2d_body_entered"]
