@@ -41,7 +41,6 @@ func _process(delta: float) -> void:
 		$Path2D/PathFollow2D.progress_ratio += 0.25*delta
 		if $Path2D/PathFollow2D.progress_ratio >= 1.0:
 			launch = false
-			$Path2D/PathFollow2D.progress_ratio = 0.0
 		
 
 func _on_caixa_texto_text_changed() -> void:

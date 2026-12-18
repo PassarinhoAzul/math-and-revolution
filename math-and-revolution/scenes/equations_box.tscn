@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://5ndug8s1gtjf" path="res://scripts/equations_box.gd" id="1_242wj"]
 [ext_resource type="Texture2D" uid="uid://b5rtkdl5vd6j5" path="res://sprites/bitmap.png" id="2_3vohl"]
 [ext_resource type="Texture2D" uid="uid://c75jrp57x4wfs" path="res://sprites/icon.svg" id="3_mpxd0"]
+[ext_resource type="Script" uid="uid://fhcj7xiddkv7" path="res://scripts/carta.gd" id="3_oq0ax"]
 
 [sub_resource type="Curve2D" id="Curve2D_oq0ax"]
 
@@ -24,6 +25,7 @@ loop = false
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="Path2D/PathFollow2D" unique_id=484091966]
 position = Vector2(-0.47086287, -0.8821888)
+script = ExtResource("3_oq0ax")
 
 [node name="Sprite2D" type="Sprite2D" parent="Path2D/PathFollow2D/CharacterBody2D" unique_id=1256711690]
 position = Vector2(-1.5291348, -0.11781311)

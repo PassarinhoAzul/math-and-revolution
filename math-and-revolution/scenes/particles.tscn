@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bd77tjk6a1vcf"]
+
+[ext_resource type="Script" uid="uid://c31tbyacutnaq" path="res://scripts/particles.gd" id="1_xmlf0"]
+
+[sub_resource type="Gradient" id="Gradient_ynjm5"]
+offsets = PackedFloat32Array(0.022922637, 0.1747851, 0.3008596, 0.51862466, 1)
+colors = PackedColorArray(0, 0.7439042, 1.0865492, 1, 1.0865935, 0.10402451, 0, 1, 1.156089, 0.18750915, 0, 1, 2.207997, 1.4511623, 0, 1, 1, 1, 1, 0.56078434)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_scaoe"]
+gradient = SubResource("Gradient_ynjm5")
+
+[sub_resource type="Curve" id="Curve_xmlf0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.99999, 0.0064516068), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_gqdqn"]
+curve = SubResource("Curve_xmlf0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lffae"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 419.52
+initial_velocity_max = 795.41
+scale_min = 10.0
+scale_max = 10.0
+scale_curve = SubResource("CurveTexture_gqdqn")
+color_ramp = SubResource("GradientTexture1D_scaoe")
+
+[node name="Particles" type="Node2D" unique_id=1226852108]
+script = ExtResource("1_xmlf0")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1407068439]
+top_level = true
+scale = Vector2(0.5, 0.5)
+emitting = false
+amount = 50
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_lffae")
